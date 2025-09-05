@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Navbar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    nav {
+      position: relative;
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
+        rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+      background-color: #fff;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      width: auto;
+      margin-right: 10px;
+    }
+
+    .logo h1 {
+      font-size: 1.4rem;
+      background: linear-gradient(to right, #b927fc 0%, #2c64fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 1.5rem;
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #1741ab;
+      font-size: 110%;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    nav ul li a:hover {
+      background-color: #e1e5e7;
+    }
+
+    nav ul li .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      display: none;
+      flex-direction: column;
+      min-width: 200px;
+      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+      z-index: 999;
+    }
+
+    nav ul li:hover .dropdown-menu {
+      display: flex;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger .line {
+      width: 25px;
+      height: 2px;
+      background: #1f1f1f;
+      margin: 5px 0;
+      transition: 0.4s;
+    }
+
+    .hamburger-active .line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger-active .line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger-active .line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .menubar {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 70%;
+      height: 100vh;
+      background: #fff;
+      transition: 0.5s;
+      padding: 80px 20px 20px;
+      box-shadow: rgba(0, 0, 0, 0.1) 4px 0 10px;
+      z-index: 999;
+    }
+
+    .menubar.active {
+      left: 0;
+    }
+
+    .menubar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menubar ul li {
+      margin-bottom: 20px;
+    }
+
+    .menubar ul li a {
+      text-decoration: none;
+      color: #1741ab;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .menubar ul li .dropdown-menu {
+      display: none;
+      flex-direction: column;
+      margin-top: 8px;
+      padding-left: 10px;
+    }
+
+    .menubar ul li.show .dropdown-menu {
+      display: flex;
+    }
+
+    @media screen and (max-width: 790px) {
+      nav ul {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* banner */
+
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero-section {
+      background: url('background.png') no-repeat center center/cover;
+      padding: 100px 20px 60px;
+      text-align: center;
+      color: #333;
+    }
+
+    .hero-section h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p {
+      font-size: 22px;
+      color: #4b602d;
+      margin-bottom: 40px;
+    }
+
+    .input-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .input-container input {
+      padding: 15px 20px 15px 40px;
+      width: 350px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      background: url('icon.png') no-repeat 10px center;
+      background-size: 20px;
+    }
+
+    .input-container button {
+      background-color: #e26d1c;
+      border: none;
+      color: white;
+      padding: 15px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .breadcrumb {
+      background-color: #f6f9ee;
+      padding: 15px;
+      text-align: center;
+      font-size: 16px;
+      color: #666;
+    }
+
+    .breadcrumb span {
+      color: #333;
+    }
+
+    .breadcrumb a {
+      color: #88a837;
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero-section h1 {
+        font-size: 28px;
+      }
+
+      .hero-section p {
+        font-size: 18px;
+      }
+
+      .input-container input {
+        width: 90%;
+      }
+
+      .input-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+
+    /*  */
+    /* card */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      max-width: 360px;
+      flex: 1 1 300px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .card-content-yellow {
+      background-color: #f6d44c;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card-content-yellow h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: #3d4f2d;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .card-content-yellow p {
+      margin: 0;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .card-footer {
+      background-color: #f7f7f7;
+      display: flex;
+      justify-content: space-around;
+      padding: 20px;
+      text-align: center;
+      flex-wrap: wrap;
+    }
+
+    .card-footer div {
+      margin: 5px 10px;
+    }
+
+    .card-footer div p {
+      margin: 5px 0 0;
+      font-size: 14px;
+    }
+
+    .card-footer div strong {
+      font-size: 20px;
+      color: #333;
+    }
+
+    /*  */
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">
+      <img src="mainlogo.png" alt="logo" />
+      <h1>DIGITAL MARKETING</h1>
+    </div>
+
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#">Services ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="Social.html">Social Media Marketing</a></li>
+          <li><a href="E-commerce.html">E-commerce Marketing</a></li>
+          <li><a href="Search.html">Search Engine Marketing</a></li>
+          <li><a href="ERP.html">ERP Implementation</a></li>
+          <li><a href="Media.html">Media Production</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact Us</a></li>
+    </ul>
+
+    <div class="hamburger" id="hamburger">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+  </nav>
+
+  <div class="menubar" id="menubar">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown" onclick="toggleDropdown(this)">
+        <a href="#">Services ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="Social.html">Social Media Marketing</a></li>
+          <li><a href="E-commerce.html">E-commerce Marketing</a></li>
+          <li><a href="Search.html">Search Engine Marketing</a></li>
+          <li><a href="ERP.html">ERP Implementation</a></li>
+          <li><a href="Media.html">Media Production</a></li>
+        </ul>
+      </li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contactus.html">Contact Us</a></li>
+    </ul>
+  </div>
+
+  <!--  -->
+  <section class="hero-section">
+    <h1>E-Commerse Markating</h1>
+    <p>Grow Your Client Base With Data-Driven and Targeted Strategies</p>
+    <div class="input-container">
+      <input type="text" placeholder="Enter Website Address">
+      <button>GET MY FREE PROPOSAL</button>
+    </div>
+  </section>
+
+  <div class="breadcrumb">
+    <span>🏠 Home / </span><a href="#">Digital Marketing Services</a>
+  </div>
+
+  <!--  -->
+  <!-- card -->
+  <div class="cards-container">
+    <div class="card">
+      <img src="new4.jpeg" alt="Client 1">
+      <div class="card-content-yellow">
+        <h3>Multiple-Location Orthodontic Practice Group</h3>
+        <p>Conversion Rate Optimization (CRO)</p>
+      </div>
+      <div class="card-footer">
+        <div>
+          <strong>+226%</strong>
+          <p>Top 5 Keyword Rankings</p>
+        </div>
+        <div>
+          <strong>+122%</strong>
+          <p>Monthly Leads</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="new2.jpeg" alt="Client 2">
+      <div class="card-content-yellow">
+        <h3>Business Factors</h3>
+        <p>SEO and Pay-Per-Click (PPC) Marketing</p>
+      </div>
+      <div class="card-footer">
+        <div>
+          <strong>+546%</strong>
+          <p>Conversion Rate</p>
+        </div>
+        <div>
+          <strong>+11,400%</strong>
+          <p>Live Chat</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="new1.jpeg" alt="Client 3">
+      <div class="card-content-yellow">
+        <h3>Image 3D</h3>
+        <p>Amazon Advertising</p>
+      </div>
+      <div class="card-footer">
+        <div>
+          <strong>+350.26%</strong>
+          <p>Sales Volume</p>
+        </div>
+        <div>
+          <strong>+451%</strong>
+          <p>Unit Sales</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--  -->
+
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const menubar = document.getElementById("menubar");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("hamburger-active");
+      menubar.classList.toggle("active");
+    });
+
+    function toggleDropdown(item) {
+      item.classList.toggle("show");
+    }
+  </script>
+
+</body>
+
+</html>
